@@ -1,0 +1,6 @@
+En equipo de máximo tres estudiantes crear un aplicativo en el SW de su preferencia, debe contener;
+
+Gestión de login con mínimo dos role(Admin, xxx)
+Un menu
+Dos crud(que funcionen)
+Gestión de roles, un formulario para controlar los diferentes accesos y permisos a las opciones del aplicativo. si puede ver, crear o eliminar por ejemplo un consultorio medico. Adjunto formulario ejemplo

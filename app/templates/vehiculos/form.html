@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar' if is_edit else 'Nuevo' }} Vehículo — Car Rental{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h4>
+    <i class="bi bi-car-front me-2 text-primary"></i>
+    {{ 'Editar Vehículo' if is_edit else 'Nuevo Vehículo' }}
+  </h4>
+  <a href="{{ url_for('vehiculos.index') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Volver
+  </a>
+</div>
+
+<div class="card" style="max-width:720px">
+  <div class="card-body p-4">
+    <form method="POST">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Marca *</label>
+          <input type="text" name="marca" class="form-control"
+                 value="{{ vehiculo.marca if vehiculo else '' }}"
+                 placeholder="Toyota, Chevrolet, Mazda..." required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Modelo *</label>
+          <input type="text" name="modelo" class="form-control"
+                 value="{{ vehiculo.modelo if vehiculo else '' }}"
+                 placeholder="Corolla, Captiva, CX-5..." required>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Año *</label>
+          <input type="number" name="anio" class="form-control"
+                 value="{{ vehiculo.anio if vehiculo else 2024 }}"
+                 min="1990" max="2030" required>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Placa *</label>
+          <input type="text" name="placa" class="form-control text-uppercase"
+                 value="{{ vehiculo.placa if vehiculo else '' }}"
+                 placeholder="ABC-123"
+                 style="text-transform:uppercase" required>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Color</label>
+          <input type="text" name="color" class="form-control"
+                 value="{{ vehiculo.color if vehiculo else '' }}"
+                 placeholder="Blanco, Negro...">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Tipo *</label>
+          <select name="tipo" class="form-select" required>
+            {% for tipo in tipos %}
+            <option value="{{ tipo }}"
+              {{ 'selected' if vehiculo and vehiculo.tipo == tipo }}>
+              {{ tipo }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Precio por Día ($) *</label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="number" name="precio_dia" class="form-control"
+                   value="{{ vehiculo.precio_dia if vehiculo else '' }}"
+                   step="0.01" min="0" placeholder="0.00" required>
+          </div>
+        </div>
+
+        {% if is_edit %}
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Estado</label>
+          <select name="estado" class="form-select">
+            {% for estado in estados %}
+            <option value="{{ estado }}"
+              {{ 'selected' if vehiculo.estado == estado }}>
+              {{ estado.capitalize() }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endif %}
+
+      </div>
+
+      <div class="d-flex gap-2 mt-4 pt-2 border-top">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle me-1"></i>
+          {{ 'Guardar Cambios' if is_edit else 'Crear Vehículo' }}
+        </button>
+        <a href="{{ url_for('vehiculos.index') }}" class="btn btn-outline-secondary">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

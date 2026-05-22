@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Roles — Car Rental{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h4><i class="bi bi-shield-lock me-2 text-primary"></i>Roles y Permisos</h4>
+</div>
+
+<div class="row g-3">
+  {% for rol in roles %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="d-flex align-items-center justify-content-center rounded-3"
+               style="width:48px;height:48px;background:{% if rol.nombre == 'Administrador' %}#fef2f2{% else %}#eff6ff{% endif %}">
+            <i class="bi bi-shield{% if rol.nombre == 'Administrador' %}-fill text-danger{% else %} text-primary{% endif %} fs-5"></i>
+          </div>
+          <div>
+            <div class="fw-bold">{{ rol.nombre }}</div>
+            <div class="text-muted small">{{ rol.descripcion or 'Sin descripción' }}</div>
+          </div>
+        </div>
+        <div class="text-muted small mb-3">
+          <i class="bi bi-people me-1"></i>
+          {{ rol.usuarios | length }} usuario(s) con este rol
+        </div>
+        {% if current_user.tiene_permiso('roles', 'actualizar') %}
+        <a href="{{ url_for('roles.permisos', id=rol.id) }}"
+           class="btn btn-outline-primary btn-sm w-100">
+          <i class="bi bi-sliders me-1"></i>Configurar Permisos
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

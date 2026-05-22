@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar' if is_edit else 'Nuevo' }} Alquiler — Car Rental{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h4>
+    <i class="bi bi-key me-2 text-primary"></i>
+    {{ 'Editar Alquiler' if is_edit else 'Nuevo Alquiler' }}
+  </h4>
+  <a href="{{ url_for('alquileres.index') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Volver
+  </a>
+</div>
+
+<div class="card" style="max-width:720px">
+  <div class="card-body p-4">
+    <form method="POST">
+
+      {% if is_edit %}
+      <!-- Modo edición: solo estado y observaciones -->
+      <div class="row g-3 mb-3 p-3 rounded-3" style="background:#f8fafc;border:1px solid #e5e7eb">
+        <div class="col-12">
+          <div class="small text-muted fw-semibold mb-2">Información del alquiler (no editable)</div>
+        </div>
+        <div class="col-md-6">
+          <div class="small text-muted">Vehículo</div>
+          <div class="fw-semibold">{{ alquiler.vehiculo.marca }} {{ alquiler.vehiculo.modelo }}
+            <span class="badge bg-secondary fw-normal ms-1">{{ alquiler.vehiculo.placa }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="small text-muted">Cliente</div>
+          <div class="fw-semibold">{{ alquiler.cliente.nombre }} {{ alquiler.cliente.apellido }}</div>
+        </div>
+        <div class="col-md-4">
+          <div class="small text-muted">Fecha inicio</div>
+          <div>{{ alquiler.fecha_inicio.strftime('%d/%m/%Y') }}</div>
+        </div>
+        <div class="col-md-4">
+          <div class="small text-muted">Fecha fin</div>
+          <div>{{ alquiler.fecha_fin.strftime('%d/%m/%Y') }}</div>
+        </div>
+        <div class="col-md-4">
+          <div class="small text-muted">Total</div>
+          <div class="fw-bold text-success">${{ "%.2f"|format(alquiler.precio_total) }}</div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Estado del Alquiler</label>
+          <select name="estado" class="form-select">
+            {% for est in estados %}
+            <option value="{{ est }}" {{ 'selected' if alquiler.estado == est }}>
+              {{ est.capitalize() }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold small">Observaciones</label>
+          <textarea name="observaciones" class="form-control" rows="3"
+                    placeholder="Notas adicionales...">{{ alquiler.observaciones or '' }}</textarea>
+        </div>
+      </div>
+
+      {% else %}
+      <!-- Modo creación -->
+      <div class="row g-3">
+
+        <div class="col-12">
+          <label class="form-label fw-semibold small">Vehículo *</label>
+          <select name="vehiculo_id" id="vehiculo_id" class="form-select" required>
+            <option value="" disabled selected>— Seleccionar vehículo disponible —</option>
+            {% for v in vehiculos %}
+            <option value="{{ v.id }}" data-precio="{{ v.precio_dia }}">
+              {{ v.marca }} {{ v.modelo }} ({{ v.placa }}) — ${{ "%.2f"|format(v.precio_dia) }}/día
+            </option>
+            {% endfor %}
+          </select>
+          <div class="mt-1 small text-muted">
+            Precio: <span id="precio_dia_info" data-precio="">—</span>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fw-semibold small">Cliente *</label>
+          <select name="cliente_id" class="form-select" required>
+            <option value="" disabled selected>— Seleccionar cliente —</option>
+            {% for c in clientes %}
+            <option value="{{ c.id }}">{{ c.nombre }} {{ c.apellido }} ({{ c.cedula }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Fecha de Inicio *</label>
+          <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Fecha de Fin *</label>
+          <input type="date" name="fecha_fin" id="fecha_fin" class="form-control" required>
+        </div>
+
+        <div class="col-12 d-none" id="total_container">
+          <div class="alert alert-info py-2 mb-0 small">
+            <i class="bi bi-calculator me-2"></i>
+            <strong>Total estimado:</strong> <span id="precio_total_preview"></span>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fw-semibold small">Observaciones</label>
+          <textarea name="observaciones" class="form-control" rows="2"
+                    placeholder="Notas adicionales..."></textarea>
+        </div>
+
+      </div>
+      {% endif %}
+
+      <div class="d-flex gap-2 mt-4 pt-2 border-top">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle me-1"></i>
+          {{ 'Guardar Cambios' if is_edit else 'Registrar Alquiler' }}
+        </button>
+        <a href="{{ url_for('alquileres.index') }}" class="btn btn-outline-secondary">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
