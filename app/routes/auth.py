@@ -5,7 +5,7 @@ from app.models import Usuario
 auth_bp = Blueprint('auth', __name__)
 
 
-@auth_bp.route('/')
+@auth_bp.route('/', methods=['GET', 'POST'])
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
